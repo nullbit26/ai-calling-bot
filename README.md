@@ -1,4 +1,4 @@
-# AI Calling Bot — Variant 1 (MVP)
+# AI Calling Bot (MVP) - Russian Version of this README is Below
 
 A universal bot for automated appointment reminder calls.  
 Works for **any appointment-based business** — SPA, salon, clinic, auto shop, dental office, and more.  
