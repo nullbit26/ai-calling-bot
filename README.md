@@ -1,6 +1,7 @@
 # AI Calling Bot (MVP) - Russian Version of this README is Below
 
-A universal bot for automated appointment reminder calls.  
+A universal bot for automated appointment reminder calls.
+Made for the russian market specifics! Integrated with the local IT solutions.
 Works for **any appointment-based business** — SPA, salon, clinic, auto shop, dental office, and more.  
 Everything is configured via `config.json`: business name, call/SMS templates, data source.
 
