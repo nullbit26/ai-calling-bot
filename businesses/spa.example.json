@@ -1,0 +1,22 @@
+{
+  "business": {
+    "name": "Aura Spa",
+    "type": "spa",
+    "description": "SPA-салон премиум-класса",
+    "timezone": "Europe/Moscow",
+    "language": "ru",
+    "contactPhone": "+74951234567"
+  },
+
+  "templates": {
+    "greeting": "Здравствуйте, {clientName}! Это {businessName}. Напоминаем: вы записаны на {service} {dateLabel} в {time}. Подтвердите, пожалуйста — вас ждать?",
+    "confirmed": "Отлично, {clientName}! Будем рады видеть вас {dateLabel} в {time}. До встречи в {businessName}!",
+    "cancelled": "Хорошо, запись отменена. Если захотите записаться снова — звоните нам или напишите в WhatsApp.",
+    "reschedulePrompt": "Поняли. Хотите перенести на другое время или полностью отменить запись?",
+    "rescheduleAccepted": "Принято! Администратор {businessName} свяжется с вами для выбора нового времени.",
+    "smsConfirmed": "{businessName}: ✅ Запись подтверждена — {service}, {dateLabel} в {time}. Ждём вас!",
+    "smsCancelled": "{businessName}: запись отменена. Записаться снова: {contactPhone}",
+    "smsReschedule": "{businessName}: получили запрос на перенос ({service}). Администратор перезвонит вам.",
+    "smsNoAnswer": "{businessName}: напоминаем о записи {dateLabel} в {time} — {service}. Подтвердите: {contactPhone}"
+  }
+}

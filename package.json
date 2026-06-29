@@ -1,0 +1,20 @@
+{
+  "name": "ai-calling-bot",
+  "version": "1.0.0",
+  "description": "Universal AI calling bot for appointment reminders (Variant 1 MVP)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test-call": "node src/cli/test-call.js",
+    "check-schedule": "node src/cli/check-schedule.js"
+  },
+  "dependencies": {
+    "cron": "^3.5.0",
+    "express": "^4.21.2",
+    "googleapis": "^144.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

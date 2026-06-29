@@ -1,0 +1,35 @@
+[
+  {
+    "id": "apt-001",
+    "clientName": "Марина",
+    "phone": "+79001234567",
+    "service": "массаж",
+    "datetime": "2026-06-30T13:00:00+03:00",
+    "status": "scheduled",
+    "callStatus": "pending",
+    "lastCallAt": null,
+    "notes": ""
+  },
+  {
+    "id": "apt-002",
+    "clientName": "Алексей",
+    "phone": "+79007654321",
+    "service": "SPA-программа",
+    "datetime": "2026-06-30T16:30:00+03:00",
+    "status": "scheduled",
+    "callStatus": "pending",
+    "lastCallAt": null,
+    "notes": ""
+  },
+  {
+    "id": "apt-003",
+    "clientName": "Елена",
+    "phone": "+79001112233",
+    "service": "обёртывание",
+    "datetime": "2026-07-01T11:00:00+03:00",
+    "status": "scheduled",
+    "callStatus": "pending",
+    "lastCallAt": null,
+    "notes": ""
+  }
+]

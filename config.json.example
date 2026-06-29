@@ -1,0 +1,81 @@
+{
+  "PORT": 3000,
+  "WEBHOOK_BASE_URL": "https://your-domain.com",
+
+  "business": {
+    "name": "Aura Spa",
+    "type": "spa",
+    "timezone": "Europe/Moscow",
+    "language": "ru"
+  },
+
+  "reminder": {
+    "hoursBefore": 24,
+    "retryAfterHours": 4,
+    "maxRetries": 2,
+    "callWindowStart": "09:00",
+    "callWindowEnd": "21:00"
+  },
+
+  "templates": {
+    "greeting": "Здравствуйте, {clientName}! Напоминаем: вы записаны на {service} {dateLabel} в {time}. Вас ждать?",
+    "confirmed": "Отлично, {clientName}! Ждём вас {dateLabel} в {time}. До встречи!",
+    "cancelled": "Поняли, запись отменена. Если захотите записаться снова — будем рады!",
+    "reschedulePrompt": "Хотите перенести запись на другое время или полностью отменить?",
+    "rescheduleAccepted": "Хорошо, мы передадим администратору запрос на перенос. С вами свяжутся.",
+    "noAnswer": "Не дозвонились. Пожалуйста, подтвердите или отмените запись по ссылке или перезвоните нам.",
+    "smsConfirmed": "{businessName}: запись подтверждена — {service}, {dateLabel} в {time}. Ждём вас!",
+    "smsCancelled": "{businessName}: запись отменена. Чтобы записаться снова — свяжитесь с нами.",
+    "smsReschedule": "{businessName}: получили запрос на перенос ({service}, {dateLabel}). Администратор свяжется с вами.",
+    "smsNoAnswer": "{businessName}: напоминаем о записи {dateLabel} в {time} ({service}). Подтвердите, пожалуйста."
+  },
+
+  "dataSource": {
+    "provider": "mock",
+    "mockFile": "data/appointments.json",
+    "sheets": {
+      "spreadsheetId": "your_google_sheet_id",
+      "sheetName": "Записи",
+      "credentialsFile": "credentials/google-service-account.json",
+      "columns": {
+        "id": "A",
+        "clientName": "B",
+        "phone": "C",
+        "service": "D",
+        "datetime": "E",
+        "status": "F",
+        "callStatus": "G",
+        "lastCallAt": "H",
+        "notes": "I"
+      }
+    }
+  },
+
+  "providers": {
+    "calls": "mock",
+    "stt": "mock",
+    "tts": "mock",
+    "sms": "mock",
+    "zvonobot": {
+      "apiKey": "your_zvonobot_api_key",
+      "scenarioId": ""
+    },
+    "exolve": {
+      "apiKey": "",
+      "apiUrl": "https://api.exolve.ru"
+    },
+    "speechkit": {
+      "apiKey": "",
+      "folderId": ""
+    },
+    "yandexTts": {
+      "apiKey": "",
+      "folderId": "",
+      "voice": "alena"
+    },
+    "smsru": {
+      "apiKey": "",
+      "from": "AuraSpa"
+    }
+  }
+}
