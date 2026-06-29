@@ -178,3 +178,187 @@ config.json (business + templates)
 
 ## License
 MIT
+
+---
+
+# AI Calling Bot — Вариант 1 (MVP)
+
+Универсальный бот для автоматических звонков с напоминанием о записи.  
+Подходит для **любого бизнеса с записями** — SPA, салон, клиника, автосервис, стоматология и т.д.  
+Всё настраивается через `config.json`: название бизнеса, шаблоны звонков/SMS, источник данных.
+
+> Node.js · Google Sheets · Zvonobot/Exolve · Yandex SpeechKit · SMS.ru
+
+---
+
+## Сценарии использования
+
+Идеально для:
+- **SPA и wellness-центров** — массаж, обёртывания, SPA-программы
+- **Салонов красоты** — стрижки, маникюр, косметология
+- **Медицинских клиник** — запись к врачу
+- **Фитнеса и коучинга** — персональные тренировки
+- **Любого сервисного бизнеса** с записью по времени
+
+---
+
+## Возможности (Вариант 1)
+
+- Автоматически звонит клиентам за **24 часа** до визита
+- Голосом напоминает о записи и спрашивает подтверждение
+- Понимает **«да» / «нет» / «перенести»** (по ключевым словам — быстро и надёжно, без LLM)
+- Отправляет **SMS-подтверждение** после звонка
+- Обновляет статус в **Google Таблице** (или локальном JSON для тестов)
+- Работает **круглосуточно** по расписанию (cron каждые 15 минут)
+
+---
+
+## Быстрый старт
+
+### Требования
+- Node.js 16+
+- Google Sheets API credentials (опционально, для продакшена)
+- API-ключи Zvonobot / SMS.ru (опционально — mock-режим работает сразу)
+
+### 1. Клонирование и установка
+```bash
+git clone https://github.com/yourusername/ai-calling-bot.git
+cd ai-calling-bot
+npm install
+```
+
+### 2. Настройка
+Скопируйте пример конфига и заполните значения:
+```bash
+# Windows
+copy config.json.example config.json
+
+# macOS / Linux
+cp config.json.example config.json
+```
+
+Отредактируйте `config.json`:
+- `business.name` — название вашего бизнеса
+- `templates.*` — тексты звонков и SMS (плейсхолдеры: `{clientName}`, `{service}`, `{dateLabel}`, `{time}`, `{businessName}`)
+- `dataSource.provider` — `mock` для локальных тестов, `sheets` для Google Таблицы
+
+Пример для SPA-салона: `businesses/spa.example.json`
+
+### 3. Тест без API-ключей (mock-режим)
+```bash
+npm run test-call apt-001 да
+npm run test-call apt-002 нет отменить
+npm run test-call apt-003 перенести
+npm run check-schedule
+```
+
+> Ответы по умолчанию на русском (`да`, `нет`, `перенести`) — под целевой рынок.
+
+### 4. Запуск сервера
+```bash
+npm start
+```
+
+**API-эндпоинты:**
+
+| URL | Описание |
+|-----|----------|
+| `GET /health` | Статус бота |
+| `POST /admin/run-reminders` | Запустить обзвон вручную |
+| `POST /webhook/call/:callId/response` | Webhook ответа клиента |
+
+---
+
+## Структура Google Таблицы
+
+| A (id) | B (clientName) | C (phone) | D (service) | E (datetime) | F (status) | G (callStatus) | H (lastCallAt) | I (notes) |
+|--------|----------------|-----------|-------------|--------------|------------|----------------|----------------|-----------|
+| apt-001 | Марина | +79001234567 | массаж | 2026-06-30T13:00:00+03:00 | scheduled | pending | | |
+
+**status:** `scheduled` → `confirmed` / `cancelled` / `reschedule`  
+**callStatus:** `pending` → `calling` → `completed` / `no_answer`
+
+---
+
+## Подключение реальных сервисов
+
+В `config.json` → `providers`:
+
+| Сервис | Значение | Когда включать |
+|--------|----------|----------------|
+| Звонки | `mock` → `zvonobot` | Есть API-ключ Zvonobot |
+| Распознавание речи | `mock` → `speechkit` | Yandex SpeechKit |
+| Синтез речи | `mock` → `yandex` | Yandex TTS |
+| SMS | `mock` → `smsru` | API-ключ SMS.ru |
+
+Все провайдеры имеют mock-реализацию — полный сценарий звонка можно протестировать локально без API-ключей.
+
+---
+
+## Структура проекта
+```
+ai-calling-bot/
+├── src/
+│   ├── index.js              # Сервер + scheduler
+│   ├── call-session.js       # Оркестрация звонка
+│   ├── scheduler.js          # Cron-логика напоминаний
+│   ├── config.js             # Загрузка конфига + шаблоны
+│   ├── dialog/engine.js      # Диалог да/нет/перенос
+│   ├── data/                 # Google Sheets + mock-хранилище
+│   ├── providers/            # Адаптеры Calls, STT, TTS, SMS
+│   └── cli/                  # test-call, check-schedule
+├── data/
+│   └── appointments.example.json
+├── businesses/
+│   └── spa.example.json
+├── config.json.example
+└── README.md
+```
+
+---
+
+## Архитектура
+
+```
+config.json (бизнес + шаблоны)
+       ↓
+  Scheduler (cron) → находит записи за 24ч
+       ↓
+  Call Session → Dialog Engine (да / нет / перенос)
+       ↓
+  Providers: Calls · STT · TTS · SMS
+       ↓
+  Google Sheets / JSON → обновление статуса
+```
+
+---
+
+## Дорожная карта
+
+| Вариант | Описание | Статус |
+|---------|----------|--------|
+| **1 — Пилот** | Google Sheets, да/нет, SMS | ✅ MVP готов |
+| **2 — Бизнес** | Интеграция Bitrix24, amoCRM | 🔜 Следующий этап |
+| **3 — Премиум** | GigaChat, свободная речь | 🔜 После Варианта 2 |
+
+---
+
+## Технологии
+- **Node.js** — runtime
+- **Express** — webhook-сервер
+- **cron** — проверка напоминаний по расписанию
+- **googleapis** — интеграция с Google Sheets
+- **Provider pattern** — переключение mock/реальных сервисов через конфиг
+
+---
+
+## Безопасность
+- API-ключи хранятся в `config.json` (не коммитятся в Git)
+- `.gitignore` исключает `config.json`, `node_modules/`, локальные данные записей
+- Демо-номера в `appointments.example.json` — фейковые заглушки
+
+---
+
+## Лицензия
+MIT
+
