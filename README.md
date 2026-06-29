@@ -40,7 +40,7 @@ Perfect for:
 
 ### 1. Clone & Install
 ```bash
-git clone https://github.com/yourusername/ai-calling-bot.git
+git clone https://github.com/nullbit26/ai-calling-bot.git
 cd ai-calling-bot
 npm install
 ```
@@ -223,7 +223,7 @@ MIT
 
 ### 1. Клонирование и установка
 ```bash
-git clone https://github.com/yourusername/ai-calling-bot.git
+git clone https://github.com/nullbit26/ai-calling-bot.git
 cd ai-calling-bot
 npm install
 ```
